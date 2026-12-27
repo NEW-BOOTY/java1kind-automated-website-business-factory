@@ -1,0 +1,136 @@
+{
+  "remote": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY",
+  "files": [
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/CHANGELOG.md",
+      "listed_size": 508,
+      "written_size": 508
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/INSTALL.md",
+      "listed_size": 544,
+      "written_size": 544
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/LICENSE.md",
+      "listed_size": 403,
+      "written_size": 403
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/QUICKSTART.md",
+      "listed_size": 606,
+      "written_size": 606
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/README.md",
+      "listed_size": 1099,
+      "written_size": 1099
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/SECURITY.md",
+      "listed_size": 595,
+      "written_size": 595
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/START-HERE.md",
+      "listed_size": 740,
+      "written_size": 740
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/SUPPORT.md",
+      "listed_size": 662,
+      "written_size": 662
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/VERSION",
+      "listed_size": 6,
+      "written_size": 6
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/install.sh",
+      "listed_size": 662,
+      "written_size": 662
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/migrations/001_initial.sql",
+      "listed_size": 223,
+      "written_size": 223
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/requirements.txt",
+      "listed_size": 186,
+      "written_size": 186
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/app.py",
+      "listed_size": 12510,
+      "written_size": 12510
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/core/website_factory.py",
+      "listed_size": 18118,
+      "written_size": 18118
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/templates/base.html",
+      "listed_size": 7401,
+      "written_size": 7401
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/templates/dashboard.html",
+      "listed_size": 3425,
+      "written_size": 3425
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/templates/list.html",
+      "listed_size": 2541,
+      "written_size": 2541
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/templates/login.html",
+      "listed_size": 851,
+      "written_size": 851
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/templates/setup.html",
+      "listed_size": 1011,
+      "written_size": 1011
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/templates/website_detail.html",
+      "listed_size": 6738,
+      "written_size": 6738
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/src/templates/websites.html",
+      "listed_size": 6984,
+      "written_size": 6984
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/start.sh",
+      "listed_size": 800,
+      "written_size": 800
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/status.sh",
+      "listed_size": 424,
+      "written_size": 424
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/stop.sh",
+      "listed_size": 378,
+      "written_size": 378
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/tests/test_website_factory.py",
+      "listed_size": 7249,
+      "written_size": 7249
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/05-WEBSITE-BUSINESS-FACTORY/uninstall.sh",
+      "listed_size": 411,
+      "written_size": 411
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,181 @@
+{# Copyright © Devin B. Royal. All Rights Reserved. #}
+{% extends "base.html" %}
+{% block sidebar_title %}Automated Website Business Factory{% endblock %}
+{% block title %}Websites{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <h1>Websites</h1>
+    <p>{{ items|length }} project{{ 's' if items|length != 1 else '' }}</p>
+  </div>
+  <button class="btn btn-primary" onclick="document.getElementById('new-modal').classList.add('open')">+ New Website</button>
+</div>
+
+{# ── New Website Modal ──────────────────────────────────────────── #}
+<div id="new-modal" class="modal-backdrop" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="font-size:16px;font-weight:600">New Website Project</h3>
+      <button class="modal-close" onclick="document.getElementById('new-modal').classList.remove('open')">×</button>
+    </div>
+    <form method="POST" action="{{ url_for('main.websites') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label>Business Name *</label>
+        <input type="text" name="name" required placeholder="e.g. Joe's Pizza">
+      </div>
+      <div class="field">
+        <label>Industry *</label>
+        <select name="industry" required>
+          <option value="">— Select industry —</option>
+          {% for ind in industries %}
+          <option value="{{ ind.id }}">{{ ind.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Tagline</label>
+        <input type="text" name="tagline" placeholder="e.g. Best pizza in town since 1985">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field">
+          <label>Phone</label>
+          <input type="text" name="phone" placeholder="555-123-4567">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="hello@business.com">
+        </div>
+      </div>
+      <div class="field">
+        <label>Street Address</label>
+        <input type="text" name="address" placeholder="123 Main St">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field">
+          <label>City</label>
+          <input type="text" name="city" placeholder="Chicago">
+        </div>
+        <div class="field">
+          <label>State</label>
+          <input type="text" name="state" placeholder="IL">
+        </div>
+      </div>
+      <div class="field">
+        <label>Business Description</label>
+        <textarea name="description" rows="3" placeholder="Tell us about the business..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">Create Project</button>
+    </form>
+  </div>
+</div>
+
+{# ── Website Table ───────────────────────────────────────────────── #}
+{% if items %}
+<div class="card" style="padding:0;overflow:hidden">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Industry</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th style="text-align:right">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for w in items %}
+      <tr>
+        <td>
+          <a href="{{ url_for('main.website_detail', website_id=w.id) }}" style="color:var(--accent);text-decoration:none;font-weight:500">{{ w.name }}</a>
+          {% if w.tagline %}<div style="font-size:11px;color:var(--muted)">{{ w.tagline }}</div>{% endif %}
+        </td>
+        <td style="color:var(--muted)">{{ w.industry or '—' }}</td>
+        <td>
+          {% if w.status == 'generated' %}
+            <span class="badge badge-green">Generated</span>
+          {% elif w.status == 'error' %}
+            <span class="badge badge-red">Error</span>
+          {% else %}
+            <span class="badge badge-yellow">Draft</span>
+          {% endif %}
+        </td>
+        <td style="color:var(--muted)">{{ w.created_at.strftime('%b %d, %Y') if w.created_at else '—' }}</td>
+        <td style="text-align:right">
+          <div style="display:flex;gap:6px;justify-content:flex-end">
+            <button
+              class="btn btn-sm btn-primary"
+              onclick="generateWebsite({{ w.id }}, this)"
+              {% if not w.industry %}disabled title="Industry required"{% endif %}
+            >⚡ Generate</button>
+            {% if w.status == 'generated' %}
+            <a href="{{ url_for('main.website_detail', website_id=w.id) }}" class="btn btn-sm">👁 Preview</a>
+            <a href="{{ url_for('main.download_website', website_id=w.id) }}" class="btn btn-sm">⬇ ZIP</a>
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="icon">🌐</div>
+  <p>No website projects yet.</p>
+  <button class="btn btn-primary" onclick="document.getElementById('new-modal').classList.add('open')">+ New Website</button>
+</div>
+{% endif %}
+
+{# ── Toast notification ──────────────────────────────────────────── #}
+<div id="toast" style="
+  display:none;
+  position:fixed;bottom:24px;right:24px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:14px 18px;
+  font-size:13px;z-index:9999;
+  min-width:260px;max-width:400px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);
+"></div>
+
+<script>
+function showToast(msg, ok) {
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  t.style.borderLeftColor = ok ? 'var(--success)' : 'var(--danger)';
+  t.style.borderLeftWidth = '4px';
+  t.textContent = msg;
+  setTimeout(() => { t.style.display = 'none'; }, 6000);
+}
+
+function generateWebsite(websiteId, btn) {
+  btn.disabled = true;
+  btn.textContent = '⏳ Generating…';
+
+  const csrfToken = document.querySelector('input[name="csrf_token"]').value;
+  fetch(`/websites/${websiteId}/generate`, {
+    method: 'POST',
+    headers: { 'X-CSRFToken': csrfToken, 'Content-Type': 'application/json' },
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      showToast(`✅ Generated! ${data.files.length} files · SEO score: ${data.seo_score}/100`, true);
+      setTimeout(() => location.reload(), 1200);
+    } else {
+      showToast(`❌ Error: ${data.error}`, false);
+      btn.disabled = false;
+      btn.textContent = '⚡ Generate';
+    }
+  })
+  .catch(err => {
+    showToast(`❌ Request failed: ${err}`, false);
+    btn.disabled = false;
+    btn.textContent = '⚡ Generate';
+  });
+}
+</script>
+
+{# Copyright © Devin B. Royal. All Rights Reserved. #}
+{% endblock %}

@@ -1,0 +1,175 @@
+{# Copyright © Devin B. Royal. All Rights Reserved. #}
+{% extends "base.html" %}
+{% block sidebar_title %}Automated Website Business Factory{% endblock %}
+{% block title %}{{ w.name }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+      <a href="{{ url_for('main.websites') }}" style="color:var(--muted);text-decoration:none;font-size:13px">← Websites</a>
+    </div>
+    <h1>{{ w.name }}</h1>
+    <p>
+      {{ industry_name or w.industry or 'No industry set' }} ·
+      {% if w.status == 'generated' %}
+        <span style="color:var(--success)">● Generated</span>
+      {% elif w.status == 'error' %}
+        <span style="color:var(--danger)">● Error</span>
+      {% else %}
+        <span style="color:var(--warning)">● Draft</span>
+      {% endif %}
+    </p>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button
+      class="btn btn-primary"
+      id="gen-btn"
+      onclick="generateWebsite({{ w.id }}, this)"
+      {% if not w.industry %}disabled title="Industry required"{% endif %}
+    >⚡ Generate</button>
+    {% if w.status == 'generated' %}
+    <a href="{{ url_for('main.download_website', website_id=w.id) }}" class="btn">⬇ Download ZIP</a>
+    {% endif %}
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+
+  {# ── Business Info ── #}
+  <div class="card">
+    <h3 style="font-size:14px;font-weight:600;margin-bottom:14px;color:var(--muted)">BUSINESS INFO</h3>
+    <table style="font-size:13px">
+      <tbody>
+        <tr><td style="color:var(--muted);width:40%;padding:5px 0">Name</td><td style="font-weight:500">{{ w.name }}</td></tr>
+        <tr><td style="color:var(--muted);padding:5px 0">Industry</td><td>{{ industry_name or w.industry or '—' }}</td></tr>
+        <tr><td style="color:var(--muted);padding:5px 0">Tagline</td><td>{{ w.tagline or '—' }}</td></tr>
+        <tr><td style="color:var(--muted);padding:5px 0">Phone</td><td>{{ w.phone or '—' }}</td></tr>
+        <tr><td style="color:var(--muted);padding:5px 0">Email</td><td>{{ w.email or '—' }}</td></tr>
+        <tr><td style="color:var(--muted);padding:5px 0">Address</td><td>
+          {% if w.address %}
+            {{ w.address }}{% if w.city or w.state %}, {{ w.city }} {{ w.state }}{% endif %}
+          {% else %}—{% endif %}
+        </td></tr>
+        <tr><td style="color:var(--muted);padding:5px 0">Created</td><td>{{ w.created_at.strftime('%B %d, %Y') if w.created_at else '—' }}</td></tr>
+      </tbody>
+    </table>
+    {% if w.description %}
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)">
+      {{ w.description }}
+    </div>
+    {% endif %}
+  </div>
+
+  {# ── Generated Files ── #}
+  <div class="card">
+    <h3 style="font-size:14px;font-weight:600;margin-bottom:14px;color:var(--muted)">GENERATED FILES</h3>
+    {% if files %}
+    <table style="font-size:13px">
+      <thead>
+        <tr>
+          <th style="padding:5px 0">File</th>
+          <th style="padding:5px 0;text-align:right">Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in files %}
+        <tr>
+          <td style="padding:5px 0;font-family:monospace;color:var(--accent)">{{ f.name }}</td>
+          <td style="padding:5px 0;text-align:right;color:var(--muted)">
+            {% if f.size > 1024 %}{{ (f.size / 1024)|round(1) }} KB{% else %}{{ f.size }} B{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+      <a href="{{ url_for('main.download_website', website_id=w.id) }}" class="btn btn-sm btn-primary">⬇ Download All as ZIP</a>
+    </div>
+    {% elif w.status == 'generated' %}
+    <p style="color:var(--muted);font-size:13px">Files were generated but cannot be located. Try re-generating.</p>
+    {% else %}
+    <div class="empty-state" style="padding:30px 20px">
+      <div class="icon" style="font-size:32px">📂</div>
+      <p>No files yet. Click <strong>Generate</strong> to build this website.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+
+{# ── Preview iframe ── #}
+{% if w.status == 'generated' and w.output_dir %}
+<div class="card" style="padding:0;overflow:hidden">
+  <div style="padding:14px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+    <h3 style="font-size:14px;font-weight:600;color:var(--muted)">WEBSITE PREVIEW</h3>
+    <a href="{{ url_for('main.preview_website', website_id=w.id) }}" target="_blank" style="font-size:12px;color:var(--accent);text-decoration:none">Open full preview ↗</a>
+  </div>
+  {% if preview_html %}
+  <iframe
+    srcdoc="{{ preview_html | e }}"
+    style="width:100%;height:520px;border:none;display:block;background:#fff"
+    sandbox="allow-same-origin"
+    title="Website Preview"
+  ></iframe>
+  {% else %}
+  <iframe
+    src="{{ url_for('main.preview_website', website_id=w.id) }}"
+    style="width:100%;height:520px;border:none;display:block;background:#fff"
+    title="Website Preview"
+  ></iframe>
+  {% endif %}
+</div>
+{% endif %}
+
+{# ── Toast ── #}
+<div id="toast" style="
+  display:none;
+  position:fixed;bottom:24px;right:24px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:14px 18px;
+  font-size:13px;z-index:9999;
+  min-width:280px;max-width:420px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.5);
+  border-left-width:4px;
+"></div>
+
+<script>
+function showToast(msg, ok) {
+  const t = document.getElementById('toast');
+  t.style.display = 'block';
+  t.style.borderLeftColor = ok ? 'var(--success)' : 'var(--danger)';
+  t.textContent = msg;
+  setTimeout(() => { t.style.display = 'none'; }, 7000);
+}
+
+function generateWebsite(websiteId, btn) {
+  btn.disabled = true;
+  btn.textContent = '⏳ Generating…';
+
+  const csrfToken = '{{ csrf_token() }}';
+  fetch(`/websites/${websiteId}/generate`, {
+    method: 'POST',
+    headers: { 'X-CSRFToken': csrfToken, 'Content-Type': 'application/json' },
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.ok) {
+      showToast(`✅ Generated! ${data.files.length} files · SEO score: ${data.seo_score}/100`, true);
+      setTimeout(() => location.reload(), 1500);
+    } else {
+      showToast(`❌ Error: ${data.error}`, false);
+      btn.disabled = false;
+      btn.textContent = '⚡ Generate';
+    }
+  })
+  .catch(err => {
+    showToast(`❌ Request failed: ${err}`, false);
+    btn.disabled = false;
+    btn.textContent = '⚡ Generate';
+  });
+}
+</script>
+
+{# Copyright © Devin B. Royal. All Rights Reserved. #}
+{% endblock %}
